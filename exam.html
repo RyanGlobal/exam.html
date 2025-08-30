@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>امتحان تجريبي - الصف الأول الثانوي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --background-color: #f4f7f9;
+            --border-radius: 8px;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--background-color);
+            color: var(--dark-color);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.8;
+        }
+        .container {
+            max-width: 850px;
+            margin: 20px auto;
+            padding: 40px;
+            background-color: #ffffff;
+            border-radius: var(--border-radius);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            border-top: 5px solid var(--primary-color);
+        }
+        h1, h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.2rem;
+        }
+        h2 {
+            font-size: 1.8rem;
+            color: var(--dark-color);
+        }
+        .question {
+            margin-bottom: 30px;
+            padding: 20px;
+            background-color: var(--light-color);
+            border-radius: var(--border-radius);
+            border-left: 4px solid var(--primary-color);
+        }
+        .question p {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin: 0 0 15px 0;
+        }
+        textarea, input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 16px;
+            font-family: inherit;
+            box-sizing: border-box;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        textarea:focus, input[type="text"]:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.25);
+        }
+        /* --- تحسين سؤال الصح والخطأ --- */
+        .true-false-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .true-false-question:last-child {
+            border-bottom: none;
+        }
+        .true-false-question span {
+            flex-grow: 1;
+        }
+        .true-false-options {
+            display: flex;
+            gap: 10px;
+        }
+        .true-false-options label {
+            cursor: pointer;
+            padding: 8px 15px;
+            border: 1px solid #ccc;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+        .true-false-options input[type="radio"] {
+            display: none;
+        }
+        .true-false-options input[type="radio"]:checked + label {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        /* --- زر الإرسال --- */
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, var(--success-color), #218838);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 20px;
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(40, 167, 69, 0.4);
+        }
+        button:disabled {
+            background: var(--secondary-color);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        /* --- رسائل التنبيه --- */
+        #notification {
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: var(--border-radius);
+            display: none;
+            font-weight: 600;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>📝 امتحان تجريبي <br> (العلوم + العربي)</h1>
+
+        <form id="examForm">
+            <!-- قسم اللغة العربية -->
+            <h2>أولاً: اللغة العربية – نص "مكارم الأخلاق"</h2>
+            <div class="question">
+                <p>1. ضع معنى (خليقة) ومضاد (اللؤم) في جملة من عندك.</p>
+                <textarea id="q1_ar" rows="3" placeholder="اكتب إجابتك هنا..."></textarea>
+            </div>
+            <div class="question">
+                <p>2. "إذا المرء لم يُدنَس من اللؤم عرضه فكل رداء يرتديه جميل" → وضّح الجمال في التعبير.</p>
+                <textarea id="q2_ar" rows="3" placeholder="اكتب إجابتك هنا..."></textarea>
+            </div>
+            <div class="question">
+                <p>3. كيف يرى الشاعر الغنى الحقيقي؟</p>
+                <textarea id="q3_ar" rows="2" placeholder="اكتب إجابتك هنا..."></textarea>
+            </div>
+            <div class="question">
+                <p>4. استخرج قيمة إنسانية من النص ووضحها.</p>
+                <textarea id="q4_ar" rows="2" placeholder="اكتب إجابتك هنا..."></textarea>
+            </div>
+            <div class="question">
+                <p>5. ماذا يحدث لو كانت نفس الإنسان ذليلة حتى لو كان غنيًا؟</p>
+                <textarea id="q5_ar" rows="2" placeholder="اكتب إجابتك هنا..."></textarea>
+            </div>
+
+            <!-- قسم العلوم -->
+            <h2>ثانيًا: العلوم المتكاملة – (مقدمة الوحدة الأولى)</h2>
+            <div class="question">
+                <p>1. عرّف: العلم – الفيزياء – الكيمياء – الأحياء.</p>
+                <textarea id="q1_sci" rows="4" placeholder="اكتب إجابتك هنا..."></textarea>
+            </div>
+            <div class="question">
+                <p>2. اذكر فرعين من فروع علم الفيزياء.</p>
+                <textarea id="q2_sci" rows="2" placeholder="اكتب إجابتك هنا..."></textarea>
+            </div>
+            <div class="question">
+                <p>3. ما العلاقة بين العلوم المتكاملة وحياة الإنسان اليومية؟</p>
+                <textarea id="q3_sci" rows="3" placeholder="اكتب إجابتك هنا..."></textarea>
+            </div>
+            <div class="question">
+                <p>4. علل: دراسة العلوم المتكاملة مهمة لطلاب المرحلة الثانوية.</p>
+                <textarea id="q4_sci" rows="3" placeholder="اكتب إجابتك هنا..."></textarea>
+            </div>
+            <div class="question">
+                <p>5. اختر الإجابة الصحيحة (✔) أو (✘):</p>
+                <div class="true-false-question">
+                    <span>الفيزياء تدرس المادة والتغيرات التي تطرأ عليها.</span>
+                    <div class="true-false-options">
+                        <input type="radio" id="tf1_true" name="tf1" value="✔"><label for="tf1_true">✔</label>
+                        <input type="radio" id="tf1_false" name="tf1" value="✘"><label for="tf1_false">✘</label>
+                    </div>
+                </div>
+                <div class="true-false-question">
+                    <span>الكيمياء تركز على دراسة الكائنات الحية.</span>
+                    <div class="true-false-options">
+                        <input type="radio" id="tf2_true" name="tf2" value="✔"><label for="tf2_true">✔</label>
+                        <input type="radio" id="tf2_false" name="tf2" value="✘"><label for="tf2_false">✘</label>
+                    </div>
+                </div>
+                <div class="true-false-question">
+                    <span>الأحياء تهتم بدراسة جسم الإنسان والكائنات الحية.</span>
+                    <div class="true-false-options">
+                        <input type="radio" id="tf3_true" name="tf3" value="✔"><label for="tf3_true">✔</label>
+                        <input type="radio" id="tf3_false" name="tf3" value="✘"><label for="tf3_false">✘</label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم بيانات الطالب -->
+            <h2>بيانات الطالب (مطلوب للإرسال)</h2>
+            <div class="question">
+                <p>الاسم بالكامل:</p>
+                <input type="text" id="studentName" placeholder="اكتب اسمك هنا" required>
+            </div>
+            <div class="question">
+                <p>رقم الهاتف:</p>
+                <input type="text" id="studentPhone" placeholder="اكتب رقم هاتفك هنا" required>
+            </div>
+
+            <button type="submit" id="submitBtn">إرسال الإجابات</button>
+        </form>
+        
+        <div id="notification"></div>
+    </div>
+
+    <script>
+        document.getElementById('examForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const token = "8313362142:AAF3vn_S6et90pbe5gUh2SaGDk2D2JgpZxg";
+            const chatId = "7665531522";
+
+            const studentName = document.getElementById('studentName').value;
+            const studentPhone = document.getElementById('studentPhone').value;
+
+            if (!studentName || !studentPhone) {
+                alert("يرجى إدخال الاسم ورقم الهاتف قبل الإرسال.");
+                return;
+            }
+            
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'جاري الإرسال...';
+
+            // دالة للحصول على قيمة الراديو
+            const getRadioValue = (name) => {
+                const radio = document.querySelector(`input[name="${name}"]:checked`);
+                return radio ? radio.value : 'لم يختر';
+            };
+
+            const answers = `
+✅ **إجابات جديدة من الطالب: ${studentName}**
+📞 **رقم الهاتف:** ${studentPhone}
+- - - - - - - - - - - - - - - - - -
+**📖 قسم اللغة العربية**
+- - - - - - - - - - - - - - - - - -
+*1. معنى خليقة ومضاد اللؤم:*
+${document.getElementById('q1_ar').value || 'لم تتم الإجابة'}
+
+*2. جمال التعبير:*
+${document.getElementById('q2_ar').value || 'لم تتم الإجابة'}
+
+*3. الغنى الحقيقي:*
+${document.getElementById('q3_ar').value || 'لم تتم الإجابة'}
+
+*4. قيمة إنسانية:*
+${document.getElementById('q4_ar').value || 'لم تتم الإجابة'}
+
+*5. نفس الإنسان الذليلة:*
+${document.getElementById('q5_ar').value || 'لم تتم الإجابة'}
+
+- - - - - - - - - - - - - - - - - -
+**🔬 قسم العلوم المتكاملة**
+- - - - - - - - - - - - - - - - - -
+*1. تعريفات:*
+${document.getElementById('q1_sci').value || 'لم تتم الإجابة'}
+
+*2. فروع الفيزياء:*
+${document.getElementById('q2_sci').value || 'لم تتم الإجابة'}
+
+*3. علاقة العلوم بالحياة:*
+${document.getElementById('q3_sci').value || 'لم تتم الإجابة'}
+
+*4. أهمية دراسة العلوم:*
+${document.getElementById('q4_sci').value || 'لم تتم الإجابة'}
+
+*5. صح أم خطأ:*
+  - الفيزياء تدرس المادة والتغيرات: *${getRadioValue('tf1')}*
+  - الكيمياء تركز على الكائنات الحية: *${getRadioValue('tf2')}*
+  - الأحياء تهتم بجسم الإنسان: *${getRadioValue('tf3')}*
+            `;
+
+            const url = `https://api.telegram.org/bot${token}/sendMessage`;
+            const params = {
+                chat_id: chatId,
+                text: answers,
+                parse_mode: 'Markdown'
+            };
+
+            const notification = document.getElementById('notification');
+            
+            fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(params)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.ok) {
+                    notification.textContent = 'تم إرسال إجاباتك بنجاح! بالتوفيق.';
+                    notification.className = 'success';
+                    document.getElementById('examForm').reset();
+                } else {
+                    throw new Error('فشل الإرسال. تحقق من اتصالك بالإنترنت.');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                notification.textContent = 'حدث خطأ أثناء الإرسال. يرجى المحاولة مرة أخرى.';
+                notification.className = 'error';
+            })
+            .finally(() => {
+                notification.style.display = 'block';
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'إرسال الإجابات';
+                window.scrollTo(0, document.body.scrollHeight); // الانتقال لأسفل لرؤية الرسالة
+            });
+        });
+    </script>
+
+</body>
+</html>
